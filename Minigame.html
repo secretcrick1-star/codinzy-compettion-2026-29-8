@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCominity - Security Clearance Challenge</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --panel-bg: #050505;
+            --text-primary: #00ff66;
+            --text-secondary: #00aa44;
+            --text-danger: #ff0033;
+            --accent: #00ff66;
+            --border: #113311;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .terminal-window {
+            background-color: var(--panel-bg);
+            border: 2px solid var(--border);
+            width: 900px;
+            max-width: 95vw;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.1);
+        }
+
+        .terminal-header {
+            background-color: #0a0a0a;
+            border-bottom: 2px solid var(--border);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        p, label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+
+        .btn {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.6rem 1.2rem;
+            border-radius: 2px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.15s ease;
+            align-self: flex-start;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--bg-color);
+        }
+
+        .status-msg {
+            font-size: 0.9rem;
+            font-weight: bold;
+            min-height: 1.5rem;
+        }
+
+        .game-canvas-container {
+            border: 1px solid var(--border);
+            background-color: #000;
+            position: relative;
+            width: 100%;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            background-color: #000;
+        }
+
+        /* Stage 2 Sequence Memory Grid Styling */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .mem-btn {
+            width: 80px;
+            height: 80px;
+            background-color: #000;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.1s ease;
+        }
+
+        .mem-btn.active-glow {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <span class="terminal-title">SYS_SEC // CHALLENGE GATEWAY (v1.1)</span>
+            <span id="progressIndicator">STAGE 1 / 2</span>
+        </div>
+        <div class="terminal-body">
+
+            <!-- STAGE 1: MINIGAME 1 (Data Stream Catcher / Timing Challenge) -->
+            <div id="stage1" class="screen active">
+                <div>
+                    <h2>Stage 1: Data Stream Synchronization</h2>
+                    <p>Align the shifting cryptographic hash stream into the target vector (<span class="highlight">Press [SPACE] or Click Target</span> when aligned).</p>
+                </div>
+                <div class="game-canvas-container">
+                    <canvas id="gameCanvas1" width="500" height="200"></canvas>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="status-msg" id="msg1">Status: Align wave with center marker (Target: 3 Successes)</div>
+                    <button class="btn" id="actionBtn1" onclick="attemptSync()">Synchronize</button>
+                </div>
+            </div>
+
+            <!-- STAGE 2: MINIGAME 2 (Easy Sequence Memory / Simon Says Style) -->
+            <div id="stage2" class="screen">
+                <div>
+                    <h2>Stage 2: Neural Firewall Sequence</h2>
+                    <p>Watch the flashing sequence and repeat it back by clicking the matching terminals (<span class="highlight">Target: 3 Correct Sequences</span>).</p>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                    <div class="memory-grid">
+                        <button class="mem-btn" id="mbtn-0" onclick="handleMemClick(0)"></button>
+                        <button class="mem-btn" id="mbtn-1" onclick="handleMemClick(1)"></button>
+                        <button class="mem-btn" id="mbtn-2" onclick="handleMemClick(2)"></button>
+                    </div>
+                    <div class="status-msg" id="msg2">Status: Watch incoming data sequence...</div>
+                </div>
+                <button class="btn" id="startSeqBtn" onclick="startNewSequenceRound()">Play Sequence</button>
+            </div>
+
+            <!-- FAILURE / RETRY SCREEN -->
+            <div id="failScreen" class="screen">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; gap: 1rem;">
+                    <h2 style="color: var(--text-danger); border: none;">ACCESS DENIED // BREACH DETECTED</h2>
+                    <p style="color: var(--text-danger);">Security countermeasures engaged. Authorization token rejected.</p>
+                    <button class="btn" onclick="resetChallenge()" style="border-color: var(--text-danger); color: var(--text-danger);">Try Again & Restart</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* ========================================================================== */
+        /* STAGE 1: MINIGAME 1 LOGIC (Timing Wave Synchronization)                    */
+        /* ========================================================================== */
+        const canvas = document.getElementById('gameCanvas1');
+        const ctx = canvas.getContext('2d');
+        
+        let waveX = 0;
+        let waveSpeed = 4;
+        let successCount = 0;
+        const targetMin = 220;
+        const targetMax = 280;
+        let game1Running = true;
+        let animationFrameId;
+
+        function updateGame1() {
+            if (!game1Running) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = 'rgba(0, 255, 102, 0.15)';
+            ctx.fillRect(targetMin, 0, targetMax - targetMin, canvas.height);
+
+            ctx.strokeStyle = '#00ff66';
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(targetMin, 0);
+            ctx.lineTo(targetMin, canvas.height);
+            ctx.moveTo(targetMax, 0);
+            ctx.lineTo(targetMax, canvas.height);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            waveX += waveSpeed;
+            if (waveX > canvas.width || waveX < 0) {
+                waveSpeed *= -1;
+            }
+
+            ctx.fillStyle = '#ffcc00';
+            ctx.fillRect(waveX - 3, 0, 6, canvas.height);
+
+            animationFrameId = requestAnimationFrame(updateGame1);
+        }
+
+        function attemptSync() {
+            if (!game1Running) return;
+
+            if (waveX >= targetMin && waveX <= targetMax) {
+                successCount++;
+                document.getElementById('msg1').textContent = `Status: Sync locked (${successCount}/3 successes)`;
+                if (successCount >= 3) {
+                    game1Running = false;
+                    cancelAnimationFrame(animationFrameId);
+                    transitionToStage2();
+                }
+            } else {
+                game1Running = false;
+                cancelAnimationFrame(animationFrameId);
+                triggerFailure("Wave synchronization failed. Target tolerance missed.");
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && document.getElementById('stage1').classList.contains('active')) {
+                e.preventDefault();
+                attemptSync();
+            }
+        });
+
+        function startStage1() {
+            successCount = 0;
+            waveX = 0;
+            game1Running = true;
+            document.getElementById('msg1').textContent = "Status: Align wave with center marker (Target: 3 Successes)";
+            updateGame1();
+        }
+
+        /* ========================================================================== */
+        /* STAGE 2: MINIGAME 2 LOGIC (Easy Sequence Memory Game)                      */
+        /* ========================================================================== */
+        let simonSequence = [];
+        let playerSequence = [];
+        let roundScore = 0;
+        let isShowingSequence = false;
+
+        function transitionToStage2() {
+            document.getElementById('stage1').classList.remove('active');
+            document.getElementById('stage2').classList.add('active');
+            document.getElementById('progressIndicator').textContent = "STAGE 2 / 2";
+            roundScore = 0;
+            startNewSequenceRound();
+        }
+
+        function startNewSequenceRound() {
+            if (isShowingSequence) return;
+            playerSequence = [];
+            // Generate a short 3-step sequence
+            simonSequence = [];
+            for (let i = 0; i < 3; i++) {
+                simonSequence.push(Math.floor(Math.random() * 3));
+            }
+            playSimonSequence();
+        }
+
+        function playSimonSequence() {
+            isShowingSequence = true;
+            document.getElementById('startSeqBtn').disabled = true;
+            document.getElementById('msg2').textContent = "Status: Watch incoming data sequence...";
+
+            let i = 0;
+            const interval = setInterval(() => {
+                if (i < simonSequence.length) {
+                    flashButton(simonSequence[i]);
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    isShowingSequence = false;
+                    document.getElementById('msg2').textContent = "Status: Your turn! Repeat the sequence.";
+                }
+            }, 600);
+        }
+
+        function flashButton(index) {
+            const btn = document.getElementById(`mbtn-${index}`);
+            btn.classList.add('active-glow');
+            setTimeout(() => {
+                btn.classList.remove('active-glow');
+            }, 300);
+        }
+
+        function handleMemClick(index) {
+            if (isShowingSequence) return;
+
+            flashButton(index);
+            playerSequence.push(index);
+
+            // Check correctness of current step
+            const currentStep = playerSequence.length - 1;
+            if (playerSequence[currentStep] !== simonSequence[currentStep]) {
+                triggerFailure("Neural sequence mismatch detected.");
+                return;
+            }
+
+            // If player completed the sequence successfully
+            if (playerSequence.length === simonSequence.length) {
+                roundScore++;
+                if (roundScore >= 3) {
+                    document.getElementById('msg2').textContent = "ACCESS GRANTED // REDIRECTING TO TECHCOMUNITY...";
+                    setTimeout(() => {
+                        window.location.href = "TechCominity.html";
+                    }, 1200);
+                } else {
+                    document.getElementById('msg2').textContent = `Correct! (${roundScore}/3 completed). Next round...`;
+                    setTimeout(() => {
+                        startNewSequenceRound();
+                    }, 1000);
+                }
+            }
+        }
+
+        function triggerFailure(reason) {
+            document.getElementById('stage1').classList.remove('active');
+            document.getElementById('stage2').classList.remove('active');
+            document.getElementById('failScreen').classList.add('active');
+            document.getElementById('progressIndicator').textContent = "FAILED";
+        }
+
+        function resetChallenge() {
+            document.getElementById('failScreen').classList.remove('active');
+            document.getElementById('stage1').classList.add('active');
+            document.getElementById('progressIndicator').textContent = "STAGE 1 / 2";
+            document.getElementById('startSeqBtn').disabled = false;
+            startStage1();
+        }
+
+        // Initialize execution on load
+        startStage1();
+    </script>
+</body>
+</html>

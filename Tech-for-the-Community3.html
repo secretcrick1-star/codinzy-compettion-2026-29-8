@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Document</title>
+    <style>
+        .doc{
+            text-align: center;
+        }
+           body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .comment-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        button {
+            align-self: flex-end;
+            background-color: #065fd4;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .comment-item {
+            background: #fff;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+        .comment-author {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #111;
+        }
+        .comment-text {
+            font-size: 14px;
+            color: #555;
+            white-space: pre-wrap;
+        }
+        /* Hidden secret page styling */
+        #secretPage {
+            display: none;
+            text-align: center;
+            padding: 50px;
+            background: #111;
+            color: #00ff00;
+            border-radius: 8px;
+        }
+        #secretPage h1 {
+            font-family: monospace;
+            font-size: 32px;
+        }
+    </style>
+</head>
+<body>
+<h2 class="doc">Welcome to the Official page the second page We Will you Super helpful things to know IF u need  OR not</h2>
+ <h2 class="doc">First whats the fastest growing game in the world?</h2>
+ <h2 class="doc">its roblox and free fire roblox is currently Good but free fire is backfireing</h2>
+<h1 class="doc">So lets see if this helps you or you dont even understand what this means</h1>
+
+
+<!-- HTML Structure -->
+<div class="engagement-container">
+  
+  
+  
+
+ <h2>Practical Digital & Financial Habits
+The 20-20-20 Rule for Screen Strain: Every 20 minutes, look at something 20 feet away for at least 20 seconds to reduce digital eye fatigue.
+
+Secure Passphrases over Complex Passwords: Instead of hard-to-remember strings like P@$$w0rd!, use a passphrase combining four or more random words (e.g., correct-horse-battery-staple). They are much easier for you to remember and exponentially harder for computers to crack.
+
+Zero-Based Budgeting: Track where your money goes by assigning every dollar a "job" (bills, savings, or spending) before the month begins to prevent accidental overspending.</h2><br><br>
+
+<h9>Health & Home Safety
+The Heimlich Maneuver Position: If someone is choking and unable to speak or cough, stand behind them, wrap your arms around their waist, make a fist just above their navel (and well below the breastbone), and pull sharply upward and inward.
+
+Never Mix Cleaning Chemicals: Combining bleach with ammonia creates toxic chloramine gas, and mixing bleach with vinegar creates dangerous chlorine gas. Always stick to using one cleaning product at a time.
+
+Proper Fire Extinguisher Use (PASS): Remember the acronym PASS in a fire emergency: Pull the pin, Aim low at the base of the fire, Squeeze the handle, and Sweep side to side. HTML procees no 2 used on this project Septillions of Poriarion were carried </h9><br><br>
+<h13>Time Management & Productivity
+The Two-Minute Rule: If a task takes less than two minutes to complete (like wiping a counter, replying to a quick text, or putting shoes away), do it immediately. It prevents clutter and mental backlog.
+
+Time Blocking: Instead of working off an endless to-do list, schedule specific blocks of time in your calendar for deep work, emails, and breaks to drastically improve focus.</h13><br><br>
+<hr>
+  <h3>Theres a hidden suprized secret on this comment section type the secret code for a mystery  prize thank you</h3>
+  <h2>And if not click the button below to goto the next page </h2>
+  <button onclick="window.location.href='2nd.html'">Go to 2nd Page</button>
+  
+  
+ <div class="comment-box">
+        <textarea id="commentInput" placeholder="Add a comment..."></textarea>
+        <button onclick="postComment()">Comment</button>
+    </div>
+
+    <div id="commentList" class="comment-list">
+        <!-- Dynamic comments appear here -->
+    </div>
+
+    <script>
+        const input = document.getElementById('commentInput');
+
+        input.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                postComment();
+            }
+        });
+
+        function postComment() {
+            const commentText = input.value.trim();
+
+            if (commentText === "") return;
+
+            // If secret code is typed (case-insensitive), redirect to the separate file
+            if (commentText.toLowerCase() === "secretcode") {
+                window.location.href = "Secret.code.html";
+                return;
+            }
+
+            // Normal comment posting logic
+            const commentList = document.getElementById('commentList');
+
+            const commentItem = document.createElement('div');
+            commentItem.className = 'comment-item';
+
+            const author = document.createElement('div');
+            author.className = 'comment-author';
+            author.textContent = 'User_123';
+
+            const text = document.createElement('div');
+            text.className = 'comment-text';
+            text.textContent = commentText;
+
+            commentItem.appendChild(author);
+            commentItem.appendChild(text);
+            commentList.prepend(commentItem);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Page</title>
+    <style>
+        body {
+            background-color: #111;
+            color: #00ff00;
+            font-family: monospace;
+            text-align: center;
+            padding-top: 100px;
+        }
+        a {
+            color: #00ff00;
+            text-decoration: underline;
+        }
+    
+    
+       
+</style>
+
